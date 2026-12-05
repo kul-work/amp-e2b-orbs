@@ -1,46 +1,45 @@
-# Self-hosted Orbs of Amp in E2b used in Windows
+# Self-Hosted Amp Orbs on E2B (Windows)
 
-This guide covers https://ampcode.com/docs/orbs/self-hosted but configured in a Windows environment.
+This guide covers configuring [self-hosted Amp Orbs](https://ampcode.com/docs/orbs/self-hosted) with E2B on Windows.
 
-## Prerequistes
+## Prerequisites
 
-Node.js and go installed.
+Node.js and Go installed.
 
-Configure those env vars:
+Configure these environment variables:
 
 ```text
-AMP_ORB_PROVIDER_TOKEN = aop_live_L-e96...
-E2B_API_KEY = esb_4ab...
-E2B_TEMPLATE = amp-orbs
+AMP_ORB_PROVIDER_TOKEN=aop_live_L-e96...
+E2B_API_KEY=e2b_4ab...
+E2B_TEMPLATE=amp-orbs
 ```
 
+- Get `AMP_ORB_PROVIDER_TOKEN` from https://ampcode.com/settings/orbs -> Add provider
+- Get `E2B_API_KEY` from https://console.e2b.dev/ -> API keys
+- `E2B_TEMPLATE` is your own custom template name.
 
-- Get the `AMP_ORB_PROVIDER_TOKEN` from https://ampcode.com/settings/orbs -> Add provider
-- Get the `E2B_API_KEY` from https://console.e2b.dev/ -> API keys
-- `E2B_TEMPLATE` is a own custom label.
+## Create an E2B template
 
-
-## Make e2b a template
-
-Uses a 4 cores CPU and 8 GB RAM for spawned orbs.
+Allocates 4 CPU cores and 8 GB of RAM for spawned orbs.
 
 ```cmd
-nmp install e2b
+npm install e2b
 
 e2b template create amp-orbs --dockerfile e2b.Dockerfile --cpu-count 4 --memory-mb 8192 --ready-cmd true
 ```
 
-## Compile a dispatch.mjs go wrapper
+## Compile the Go wrapper for `dispatch.mjs`
 
-See wrapper/README.md .
+See [wrapper/README.md](wrapper/README.md).
 
-## Start orb provider
+## Start the orb provider
+
+`dispatch.exe` automatically invokes `node dispatch.mjs` for each orb operation, so you only need to start the provider:
 
 ```cmd
-node dispatch.mjs &
 amp orb provider dispatch.exe
 ```
 
 ## Use the orbs
 
-Now in Amp under Orb you should see the provider you just configured and lounched on your own machine running on Windows.
+Now in Amp under **Orbs**, you should see the provider you just configured and launched on your Windows machine.
