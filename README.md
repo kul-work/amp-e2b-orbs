@@ -20,12 +20,6 @@ E2B_TEMPLATE=amp-orbs
 
 ## Create an E2B template
 
-The Dockerfile pins the Amp image by digest with Node.js 26.15.1 for [CVE-2026-143945](https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability). When refreshing the image, review the new digest and update the version check together. The pin prevents automatic upstream updates.
-
-The build makes `/usr/local`, `/usr/local/bin` and the Node executable root-owned with mode `0755`, then checks Node as `user`. Install personal commands in `~/.local/bin` instead of writing to `/usr/local/bin`. This protects the default Node path from unprivileged writes, not from `sudo` or a different Node earlier on `PATH`.
-
-Before switching `E2B_TEMPLATE`, verify `node -v` and `stat -c '%U:%G %a %n' /usr/local /usr/local/bin /usr/local/bin/node` as `user` in a fresh test sandbox. Confirm Amp bootstrap works. Reconnecting to a running or paused sandbox keeps its existing filesystem. The Windows dispatcher uses its own Node installation.
-
 Allocates 4 CPU cores and 8 GB of RAM for spawned orbs.
 
 ```cmd
